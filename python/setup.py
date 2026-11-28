@@ -221,7 +221,7 @@ def hook_compiler(self):
 
                 args = [CUDA['nvcc'], '-c', '-o', obj] + incs + macs + [src] + postargs
                 print(' '.join(args))
-                subprocess.call(args)
+                subprocess.check_call(args)
 #               self.spawn(args)
 
             return objects
@@ -256,7 +256,7 @@ def hook_compiler(self):
             libraries, library_dirs, runtime_library_dirs =\
                     self._fix_lib_args(libraries, library_dirs, runtime_library_dirs)
             
-#           os.makedirs(os.path.dirname(output_filename), exist_ok=True)
+            self.mkpath(os.path.dirname(output_filename))
             
             lib_dirs = []
             if self.compiler_type == 'msvc':
@@ -266,7 +266,7 @@ def hook_compiler(self):
             
             args = [CUDA['nvcc'], '-shared', '-o', output_filename] + objects + lib_dirs + extra_postargs
             print(' '.join(args))
-            subprocess.call(args)
+            subprocess.check_call(args)
 #           self.spawn(args)
         else:
             super_link(target_desc, objects,
@@ -296,24 +296,7 @@ class BuildExt(build_ext):
         cc_args['msvc'] += ['/EHsc', '/Oi', '/MT', '/arch:AVX2', '/openmp', '/std:c++14', '/wd"4819"']
         ar_args['msvc'] += []
     else:
-        cuda_opts = [
-#                       '-gencode=arch=compute_35,code=sm_35',
-#                       '-gencode=arch=compute_37,code=sm_37',
-                        '-gencode=arch=compute_50,code=sm_50',
-                        '-gencode=arch=compute_52,code=sm_52',
-                        '-gencode=arch=compute_53,code=sm_53',
-                        '-gencode=arch=compute_60,code=sm_60',
-                        '-gencode=arch=compute_61,code=sm_61',
-                        '-gencode=arch=compute_62,code=sm_62',
-                        '-gencode=arch=compute_70,code=sm_70',
-                        '-gencode=arch=compute_72,code=sm_72',
-                        '-gencode=arch=compute_75,code=sm_75',
-                        '-gencode=arch=compute_80,code=sm_80',
-                        '-gencode=arch=compute_86,code=sm_86',
-                        '-gencode=arch=compute_87,code=sm_87',
-                        '-gencode=arch=compute_89,code=sm_89',
-                        '-gencode=arch=compute_90,code=sm_90',
-                    ]
+        cuda_opts = ['-arch=all']
         # unix(gpu)
         cc_args['unix'] += cuda_opts + [
                             '-Xcompiler', '-pthread',
@@ -365,6 +348,8 @@ class BuildExt(build_ext):
         if CUDA is not None:
             self.compiler.set_executable('compiler_so', CUDA['nvcc'])
             self.compiler.set_executable('compiler_cxx', CUDA['nvcc'])
+            if hasattr(self.compiler, 'compiler_so_cxx'):
+                self.compiler.set_executable('compiler_so_cxx', CUDA['nvcc'])
         
         hook_compiler(self.compiler)
         

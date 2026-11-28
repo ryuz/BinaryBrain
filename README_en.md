@@ -136,6 +136,12 @@ When using Windows, 64-bit version of VisualStudio is required.
 % python setup.py install --user
 ```
 
+CUDA builds target all GPU architectures supported by nvcc. The supported
+architectures depend on the CUDA Toolkit version: for example, CUDA 12.8
+supports `sm_50` and later, while CUDA 13.2 supports `sm_75` and later.
+Use CUDA 12.8 to include older GPUs removed in CUDA 13.2. On Linux, select
+it with `CUDA_HOME=/usr/local/cuda-12.8`.
+
 ### Run sample programs (MNIST)
 
 ```

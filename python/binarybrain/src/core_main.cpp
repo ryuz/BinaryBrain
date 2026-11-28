@@ -362,17 +362,17 @@ inline std::map<std::string, std::int64_t> GetDeviceProperties(int device=0)
         prop["maxGridSize[0]"]           = (std::int64_t)dev_prop.maxGridSize[0]          ;
         prop["maxGridSize[1]"]           = (std::int64_t)dev_prop.maxGridSize[1]          ;
         prop["maxGridSize[2]"]           = (std::int64_t)dev_prop.maxGridSize[2]          ;
-        prop["clockRate"]                = (std::int64_t)dev_prop.clockRate               ;
+        prop["clockRate"]                = bbcu::GetDeviceAttribute(cudaDevAttrClockRate, device);
         prop["totalConstMem"]            = (std::int64_t)dev_prop.totalConstMem           ;
         prop["major"]                    = (std::int64_t)dev_prop.major                   ;
         prop["minor"]                    = (std::int64_t)dev_prop.minor                   ;
         prop["textureAlignment"]         = (std::int64_t)dev_prop.textureAlignment        ;
-        prop["deviceOverlap"]            = (std::int64_t)dev_prop.deviceOverlap           ;
+        prop["deviceOverlap"]            = bbcu::GetDeviceAttribute(cudaDevAttrGpuOverlap, device);
         prop["multiProcessorCount"]      = (std::int64_t)dev_prop.multiProcessorCount     ;
-        prop["kernelExecTimeoutEnabled"] = (std::int64_t)dev_prop.kernelExecTimeoutEnabled;
+        prop["kernelExecTimeoutEnabled"] = bbcu::GetDeviceAttribute(cudaDevAttrKernelExecTimeout, device);
         prop["integrated"]               = (std::int64_t)dev_prop.integrated              ;
         prop["canMapHostMemory"]         = (std::int64_t)dev_prop.canMapHostMemory        ;
-        prop["computeMode"]              = (std::int64_t)dev_prop.computeMode             ;
+        prop["computeMode"]              = bbcu::GetDeviceAttribute(cudaDevAttrComputeMode, device);
     }
 #endif
     return prop;

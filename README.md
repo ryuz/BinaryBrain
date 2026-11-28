@@ -150,6 +150,12 @@ Windows環境の場合、nvccのほかにも VisualStudio の 64bit 版がコマ
 % python setup.py install --user
 ```
 
+CUDA ビルドでは nvcc が対応するすべての GPU アーキテクチャを対象にします。
+対応範囲は CUDA Toolkit のバージョンに依存します。例えば CUDA 12.8 では
+`sm_50` 以降、CUDA 13.2 では `sm_75` 以降が対象です。
+CUDA 13.2 で削除された古い GPU を含める場合は CUDA 12.8 を指定してください。
+Linux では `CUDA_HOME=/usr/local/cuda-12.8` のように指定できます。
+
 #### サンプルの実行
 ```
 % cd samples/python/mnist

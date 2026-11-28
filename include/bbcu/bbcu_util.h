@@ -134,6 +134,13 @@ inline void Memcpy(void *dst, const void *src, size_t count, enum cudaMemcpyKind
 }
 
 
+inline int GetDeviceAttribute(cudaDeviceAttr attribute, int device)
+{
+    int value;
+    BB_CUDA_SAFE_CALL(cudaDeviceGetAttribute(&value, attribute, device));
+    return value;
+}
+
 inline void OutputDeviceProperties(std::ostream& os, int device=0)
 {
     int dev_count = bbcu_GetDeviceCount();
@@ -157,17 +164,17 @@ inline void OutputDeviceProperties(std::ostream& os, int device=0)
     os << "maxGridSize[0]           : " << dev_prop.maxGridSize[0]           << std::endl;
     os << "maxGridSize[1]           : " << dev_prop.maxGridSize[1]           << std::endl;
     os << "maxGridSize[2]           : " << dev_prop.maxGridSize[2]           << std::endl;
-    os << "clockRate                : " << dev_prop.clockRate                << std::endl;
+    os << "clockRate                : " << GetDeviceAttribute(cudaDevAttrClockRate, device) << std::endl;
     os << "totalConstMem            : " << dev_prop.totalConstMem            << std::endl;
     os << "major                    : " << dev_prop.major                    << std::endl;
     os << "minor                    : " << dev_prop.minor                    << std::endl;
     os << "textureAlignment         : " << dev_prop.textureAlignment         << std::endl;
-    os << "deviceOverlap            : " << dev_prop.deviceOverlap            << std::endl;
+    os << "deviceOverlap            : " << GetDeviceAttribute(cudaDevAttrGpuOverlap, device) << std::endl;
     os << "multiProcessorCount      : " << dev_prop.multiProcessorCount      << std::endl;
-    os << "kernelExecTimeoutEnabled : " << dev_prop.kernelExecTimeoutEnabled << std::endl;
+    os << "kernelExecTimeoutEnabled : " << GetDeviceAttribute(cudaDevAttrKernelExecTimeout, device) << std::endl;
     os << "integrated               : " << dev_prop.integrated               << std::endl;
     os << "canMapHostMemory         : " << dev_prop.canMapHostMemory         << std::endl;
-    os << "computeMode              : " << dev_prop.computeMode              << std::endl;
+    os << "computeMode              : " << GetDeviceAttribute(cudaDevAttrComputeMode, device) << std::endl;
 }
 
 
